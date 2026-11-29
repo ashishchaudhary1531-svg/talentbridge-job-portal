@@ -66,7 +66,7 @@ function header(slide, title, kicker, page) {
 function footer(slide, page) {
   line(slide, `footer-rule-${page}`, 68, 676, 1212, 676, C.line, 1);
   text(slide, `footer-left-${page}`, "TALENTBRIDGE  /  JAVA WEB PROJECT", 68, 684, 580, 20, { size: 12, color: C.soft, bold: true });
-  text(slide, `footer-right-${page}`, `${String(page).padStart(2, "0")}  /  07`, 1100, 684, 112, 20, { size: 12, color: C.soft, align: "right" });
+  text(slide, `footer-right-${page}`, `${String(page).padStart(2, "0")}  /  08`, 1100, 684, 112, 20, { size: 12, color: C.soft, align: "right" });
 }
 
 function stepNode(slide, idx, x, titleValue, copy, color) {
@@ -102,7 +102,7 @@ const deck = Presentation.create({ slideSize: { width: W, height: H } });
 {
   const s = deck.slides.add(); s.background.fill = C.navy;
   rect(s, "cover-accent", 68, 101, 7, 500, C.blue);
-  text(s, "cover-kicker", "JAVA WEB PROJECT  ·  PROJECT REVIEW", 100, 112, 620, 26, { size: 15, color: "#A9C8FA", bold: true });
+  text(s, "cover-kicker", "GUVI GALGOTIAS  ·  REVIEW 2", 100, 112, 620, 26, { size: 15, color: "#A9C8FA", bold: true });
   text(s, "cover-title", "TalentBridge\nJob Portal", 100, 174, 690, 170, { size: 62, color: C.white, bold: true, lineSpacing: 0.96 });
   text(s, "cover-subtitle", "A role-based marketplace for hiring and job search", 104, 371, 630, 54, { size: 24, color: "#D3DEEE" });
   text(s, "cover-stack", "SERVLETS  /  JSP  /  JDBC  /  SQLITE", 104, 445, 610, 28, { size: 16, color: "#8FA9CC", bold: true });
@@ -122,7 +122,7 @@ const deck = Presentation.create({ slideSize: { width: W, height: H } });
     text(s, `cover-node-label-${i}`, n.label, n.x - 26, n.y + 78, 122, 23, { size: 12, color: "#B9C9DF", bold: true, align: "center" });
   }
   line(s, "cover-bottom-rule", 100, 630, 1180, 630, "#273950", 1);
-  text(s, "cover-lower", "PLANNING  ·  DATA MODEL  ·  RESPONSIVE INTERFACE", 100, 643, 800, 25, { size: 13, color: "#8498B4", bold: true });
+  text(s, "cover-lower", "PROJECT STRUCTURE  ·  DATABASE DESIGN  ·  RESPONSIVE UI  ·  TEAM WORK", 100, 643, 1080, 25, { size: 13, color: "#8498B4", bold: true });
 }
 
 // 2 — Scope and the three account types.
@@ -186,24 +186,29 @@ const deck = Presentation.create({ slideSize: { width: W, height: H } });
 // 4 — Editable relational data model.
 {
   const s = deck.slides.add(); s.background.fill = C.paper; header(s, "Database design", "Relational model · SQLite", 4);
-  text(s, "db-caption", "Foreign keys connect the hiring workflow; unique constraints prevent duplicate applications.", 68, 162, 1120, 38, { size: 19, color: C.muted });
+  text(s, "db-caption", "Seven SQLite tables model accounts, jobs, applications, saved jobs, messages, and portal operations.", 68, 162, 1120, 38, { size: 19, color: C.muted });
   const U = addEntity(s, "users", 70, 232, 225, "users", ["PK  id", "email · role · active", "name · title · company"], "#EAF1FE");
   const J = addEntity(s, "jobs", 365, 205, 230, "jobs", ["PK  id", "FK  employer_id", "title · status · expires_at"], C.tealSoft);
   const A = addEntity(s, "applications", 670, 232, 245, "applications", ["PK  id", "FK  job_id · seeker_id", "status · resume_path"], C.violetSoft);
-  const M = addEntity(s, "messages", 985, 205, 220, "messages", ["PK  id", "FK  application_id", "sender_id · body"], C.greenSoft);
-  const L = addEntity(s, "activity_log", 365, 466, 230, "activity_log", ["PK  id", "FK  actor_id", "description · created_at"], C.amberSoft);
+  const M = addEntity(s, "messages", 985, 205, 220, "messages", ["PK  id", "FK  application_id", "FK  sender_id · body"], C.greenSoft);
+  const L = addEntity(s, "activity_log", 70, 466, 225, "activity_log", ["PK  id", "FK  actor_id (nullable)", "description · created_at"], C.amberSoft);
+  const SJ = addEntity(s, "saved_jobs", 365, 466, 230, "saved_jobs", ["PK/FK  seeker_id", "PK/FK  job_id", "saved_at"], "#EAF1FE");
   const S = addEntity(s, "settings", 670, 466, 245, "system_settings", ["PK  setting_key", "setting_value"], "#EEF2F6");
   s.shapes.connect(U.shape, J.shape, { kind: "straight", fromSide: "right", toSide: "left", line: { style: "solid", fill: C.blue, width: 1.8 }, tail: { type: "triangle", width: "sm", length: "sm" } });
   s.shapes.connect(J.shape, A.shape, { kind: "straight", fromSide: "right", toSide: "left", line: { style: "solid", fill: C.blue, width: 1.8 }, tail: { type: "triangle", width: "sm", length: "sm" } });
   s.shapes.connect(A.shape, M.shape, { kind: "straight", fromSide: "right", toSide: "left", line: { style: "solid", fill: C.blue, width: 1.8 }, tail: { type: "triangle", width: "sm", length: "sm" } });
-  s.shapes.connect(U.shape, A.shape, { kind: "elbow", fromSide: "bottom", toSide: "top", line: { style: "dashed", fill: C.violet, width: 1.6 }, tail: { type: "triangle", width: "sm", length: "sm" } });
-  s.shapes.connect(U.shape, L.shape, { kind: "elbow", fromSide: "bottom", toSide: "left", line: { style: "dashed", fill: C.amber, width: 1.6 }, tail: { type: "triangle", width: "sm", length: "sm" } });
+  s.shapes.connect(U.shape, A.shape, { kind: "straight", fromSide: "bottom", toSide: "bottom", line: { style: "dashed", fill: C.violet, width: 1.6 }, tail: { type: "triangle", width: "sm", length: "sm" } });
+  s.shapes.connect(U.shape, L.shape, { kind: "straight", fromSide: "bottom", toSide: "top", line: { style: "dashed", fill: C.amber, width: 1.6 }, tail: { type: "triangle", width: "sm", length: "sm" } });
+  s.shapes.connect(J.shape, SJ.shape, { kind: "straight", fromSide: "bottom", toSide: "top", line: { style: "dashed", fill: C.teal, width: 1.6 }, tail: { type: "triangle", width: "sm", length: "sm" } });
+  s.shapes.connect(U.shape, SJ.shape, { kind: "straight", fromSide: "right", toSide: "left", line: { style: "dashed", fill: C.blue, width: 1.6 }, tail: { type: "triangle", width: "sm", length: "sm" } });
   text(s, "db-rel-1", "employer_id", 294, 215, 70, 20, { size: 12, color: C.blue, bold: true, align: "center" });
   text(s, "db-rel-2", "job_id", 600, 215, 65, 20, { size: 12, color: C.blue, bold: true, align: "center" });
   text(s, "db-rel-3", "application_id", 914, 215, 75, 20, { size: 12, color: C.blue, bold: true, align: "center" });
-  text(s, "db-rel-4", "seeker_id", 568, 321, 78, 20, { size: 12, color: C.violet, bold: true, align: "center" });
-  text(s, "db-rel-5", "actor_id", 298, 442, 62, 20, { size: 12, color: C.amber, bold: true, align: "center" });
-  text(s, "db-key-note", "1 → many relationships shown by the FK arrows", 70, 610, 680, 27, { size: 14, color: C.muted });
+  text(s, "db-rel-4", "seeker_id", 455, 342, 88, 20, { size: 12, color: C.violet, bold: true, align: "center" });
+  text(s, "db-rel-5", "actor_id", 95, 406, 64, 20, { size: 12, color: C.amber, bold: true, align: "center" });
+  text(s, "db-rel-6", "seeker_id", 286, 399, 82, 20, { size: 11, color: C.blue, bold: true, align: "center" });
+  text(s, "db-rel-7", "job_id", 490, 394, 58, 20, { size: 11, color: C.teal, bold: true, align: "center" });
+  text(s, "db-key-note", "applications UNIQUE(job_id, seeker_id) · messages.sender_id → users.id · activity_log.actor_id uses ON DELETE SET NULL\nsaved_jobs is a many-to-many bridge with composite PK (seeker_id, job_id); system_settings has no foreign key.", 70, 608, 1130, 48, { size: 13, color: C.muted, valign: "top", lineSpacing: 1.1 });
   footer(s, 4);
 }
 
@@ -238,9 +243,8 @@ const deck = Presentation.create({ slideSize: { width: W, height: H } });
   line(s, "rubric-head-rule", x0, y0 + 35, 1210, y0 + 35, C.ink, 1.6);
   const rows = [
     ["01", "Code Quality & Testing", "10", "Modular Servlet/JSP layers, prepared JDBC statements, validation, and automated tests. Latest local run: 3 passed."],
-    ["02", "Teamwork & Collaboration", "5", "Equal assigned workstreams are listed below. Each member should complete and document their own work."],
+    ["02", "Teamwork & Collaboration", "5", "Three equal assigned workstreams are detailed on slide 7. Document completed work and each member’s commits."],
     ["03", "Innovation / Extra Effort", "2", "PBKDF2 password hashing, CSRF protection, private resume storage, activity logging, and scheduled job cleanup."],
-    ["04", "Equal team work allocation", "Equal", "Ashish Chaudhary: database/JDBC and data checks. Shreya Kumari: responsive UI/UX and browser review. Aryan Tyagi: servlet workflows, validation, tests, and setup docs."],
   ];
   rows.forEach((row, r) => {
     const y = y0 + 48 + r * rowH;
@@ -253,11 +257,37 @@ const deck = Presentation.create({ slideSize: { width: W, height: H } });
   line(s, "rubric-total-line", 70, 557, 1210, 557, C.line, 1);
   text(s, "rubric-total", "TOTAL", 70, 568, 470, 38, { size: 17, color: C.ink, bold: true });
   text(s, "rubric-total-number", "17 marks", 980, 568, 220, 38, { size: 20, color: C.blue, bold: true, align: "right" });
-  text(s, "rubric-extension", "Work allocation plan: team members should complete their stream and record their own contributions.", 70, 621, 1130, 31, { size: 15, color: C.teal, bold: true });
+  text(s, "rubric-extension", "Slide 7 shows the equal work allocation plan; update it with each member’s completed tasks.", 70, 621, 1130, 31, { size: 15, color: C.teal, bold: true });
   footer(s, 6);
 }
 
-// 7 — A reproducible local demo path.
+// 7 — Equal assigned responsibilities with concrete project artifacts.
+{
+  const s = deck.slides.add(); s.background.fill = C.paper; header(s, "Equal team work allocation", "Teamwork & collaboration · 5 marks", 7);
+  text(s, "team-subtitle", "Three balanced workstreams cover the database, responsive interface, and application quality.", 68, 162, 1120, 38, { size: 19, color: C.muted });
+  const members = [
+    { x: 70, n: "01", name: "Ashish Chaudhary", area: "Database & JDBC", color: C.blue, tint: "#EAF1FE", tasks: "Review the schema and keys; check DAO queries and transactions; verify data integrity rules and database tests.", files: "schema.sql · DAO classes · database tests" },
+    { x: 460, n: "02", name: "Shreya Kumari", area: "Responsive UI/UX", color: C.teal, tint: C.tealSoft, tasks: "Review JSP screens; refine mobile and desktop styling; check form clarity, readability, and keyboard access.", files: "JSP views · portal.css · screen review" },
+    { x: 850, n: "03", name: "Aryan Tyagi", area: "Workflow & quality", color: C.violet, tint: C.violetSoft, tasks: "Review servlet and service flows; check validation and security; maintain run instructions and automated checks.", files: "Web layer · checks · README" },
+  ];
+  for (const [i, member] of members.entries()) {
+    rect(s, `team-card-${i}`, member.x, 224, 360, 314, C.white, C.line, 1, 10);
+    rect(s, `team-card-accent-${i}`, member.x, 224, 360, 7, member.color, member.color, 0, 5);
+    text(s, `team-number-${i}`, member.n, member.x + 22, 250, 44, 28, { size: 15, color: member.color, bold: true });
+    text(s, `team-name-${i}`, member.name, member.x + 22, 285, 318, 35, { size: 23, bold: true });
+    rect(s, `team-area-pill-${i}`, member.x + 22, 332, 316, 38, member.tint, "none", 0, 8);
+    text(s, `team-area-${i}`, member.area, member.x + 34, 338, 292, 26, { size: 16, color: member.color, bold: true });
+    text(s, `team-tasks-${i}`, member.tasks, member.x + 22, 390, 316, 93, { size: 16, color: C.muted, valign: "top", lineSpacing: 1.08 });
+    text(s, `team-files-label-${i}`, "PROJECT ARTIFACTS TO REVIEW", member.x + 22, 492, 316, 18, { size: 11, color: C.soft, bold: true });
+    text(s, `team-files-${i}`, member.files, member.x + 22, 512, 316, 20, { size: 13, color: C.ink, bold: true });
+  }
+  rect(s, "team-evidence-note", 70, 566, 1140, 74, "#EAF1FE", "#BED1F7", 1, 8);
+  text(s, "team-evidence-title", "Show completed teamwork", 90, 578, 250, 25, { size: 16, color: C.blue, bold: true });
+  text(s, "team-evidence-detail", "This is an assigned work plan. Each person should complete their tasks and record their own commits or review notes before submission.", 350, 577, 830, 47, { size: 15, color: C.muted });
+  footer(s, 7);
+}
+
+// 8 — A reproducible local demo path.
 {
   const s = deck.slides.add(); s.background.fill = C.navy; 
   text(s, "run-kicker", "LOCAL DEMO", 68, 44, 380, 22, { size: 14, color: "#A9C8FA", bold: true });
@@ -290,7 +320,8 @@ const deck = Presentation.create({ slideSize: { width: W, height: H } });
   text(s, "run-password-label", "PASSWORD FOR EACH ACCOUNT", 846, 508, 330, 20, { size: 12, color: "#94A9C5", bold: true });
   text(s, "run-password", "demo1234", 846, 531, 330, 26, { size: 19, color: C.cyan, bold: true });
   line(s, "run-footer-rule", 68, 641, 1210, 641, "#2A3C54", 1);
-  text(s, "run-footer-note", "Demo data is local. The database and uploaded resumes are kept under the project’s data/ folder.", 68, 654, 1100, 27, { size: 14, color: "#93A7C3" });
+  text(s, "run-footer-note", "Demo data is local. The database and uploaded resumes are kept under the project’s data/ folder.", 68, 654, 970, 27, { size: 14, color: "#93A7C3" });
+  text(s, "run-page-number", "08  /  08", 1100, 654, 112, 27, { size: 12, color: "#93A7C3", align: "right" });
 }
 
 await fs.mkdir(BUILD, { recursive: true });
@@ -317,7 +348,7 @@ await (await PresentationFile.exportPptx(deck)).save(candidatePath);
 let result;
 try {
   result = await finalizePresentation({
-    explicitTotalSlideCount: 7,
+    explicitTotalSlideCount: 8,
     requiredNativeTableOwnerSlides: [],
     requiredNativeChartOwnerSlides: [],
     workspaceDir: PRESENTATION_WORKSPACE,

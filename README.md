@@ -4,7 +4,7 @@ TalentBridge is a Java web application for employers, job seekers, and administr
 
 **Public repository:** [github.com/ashishchaudhary1531-svg/talentbridge-job-portal](https://github.com/ashishchaudhary1531-svg/talentbridge-job-portal)
 
-**Review 2 presentation:** [Download the PowerPoint](output/TalentBridge-Project-Presentation-Review-2.pptx)
+**Review 2 presentation:** [Download the PowerPoint](output/TalentBridge-Project-Presentation-Review-2.pptx) — 8 slides, including an ER diagram for all seven SQLite tables and a dedicated, equal team work allocation slide.
 
 ## Run it on Windows
 
@@ -65,7 +65,7 @@ The runtime database is created at `data/talentbridge.db`; resumes are stored in
 
 ## Database outline
 
-`users` stores the three account roles. `jobs` belongs to an employer. `applications` joins a seeker to a job and stores its current status and private resume path. `messages` belongs to an application. `saved_jobs`, `activity_log`, and `system_settings` support portal extension points and administrator operations. Foreign keys cascade when a user or job is removed; email and per-job application uniqueness are enforced by SQLite.
+`users` stores the three account roles. `jobs` belongs to an employer. `applications` joins a seeker to a job and permits one application per job/seeker pair. `messages` references both its application and sender. `saved_jobs` is the seeker/job bridge with composite primary key `(seeker_id, job_id)`. `activity_log.actor_id` is nullable and becomes `NULL` when its user is removed; `system_settings` is standalone. SQLite enforces case-insensitive email uniqueness and the foreign-key rules in `schema.sql`.
 
 ## Review 2 rubric and evidence
 
@@ -79,8 +79,8 @@ The runtime database is created at `data/talentbridge.db`; resumes are stored in
 
 | Team member | Assigned workstream |
 | --- | --- |
-| Ashish Chaudhary | Database design and JDBC: schema, DAO/data integrity review, and database tests. |
-| Shreya Kumari | User interface and responsive design: JSP/CSS screens, accessibility/readability, and browser-size review. |
+| Ashish Chaudhary | Database design and JDBC: schema and key review, DAO/data integrity checks, and database tests. |
+| Shreya Kumari | User interface and responsive design: JSP/CSS screens, form clarity, accessibility, and browser-size review. |
 | Aryan Tyagi | Application workflows and quality: servlet/service flows, validation/security review, automated checks, and setup documentation. |
 
 These assignments describe planned responsibilities and should not be presented as proof of completed individual work. Update the allocation after the team has completed and reviewed its tasks.
