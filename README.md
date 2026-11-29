@@ -1,6 +1,10 @@
 # TalentBridge Job Portal
 
-TalentBridge is a Java web application for employers, job seekers, and administrators. It is built with Jakarta Servlets and JSP, JDBC, and SQLite. It follows the Java Web project rubric and includes both the web application and a local presentation deliverable.
+TalentBridge is a Java web application for employers, job seekers, and administrators. It is built with Jakarta Servlets and JSP, JDBC, and SQLite. The project is being prepared for GUVI Galgotias Review 2, which focuses on project structure, database design and connectivity, responsive UI/UX, code quality, testing, teamwork, and extra effort.
+
+**Public repository:** [github.com/ashishchaudhary1531-svg/talentbridge-job-portal](https://github.com/ashishchaudhary1531-svg/talentbridge-job-portal)
+
+**Review 2 presentation:** [Download the PowerPoint](output/TalentBridge-Project-Presentation-Review-2.pptx)
 
 ## Run it on Windows
 
@@ -63,20 +67,39 @@ The runtime database is created at `data/talentbridge.db`; resumes are stored in
 
 `users` stores the three account roles. `jobs` belongs to an employer. `applications` joins a seeker to a job and stores its current status and private resume path. `messages` belongs to an application. `saved_jobs`, `activity_log`, and `system_settings` support portal extension points and administrator operations. Foreign keys cascade when a user or job is removed; email and per-job application uniqueness are enforced by SQLite.
 
-## Java web rubric mapping
+## Review 2 rubric and evidence
 
-| Review area | Implementation |
+| Review 2 criterion | Marks | Project evidence |
+| --- | ---: | --- |
+| Code Quality & Testing | 10 | Layered Java packages, servlet/JSP MVC, prepared JDBC statements, input checks, and automated JUnit tests for password hashing and SQLite constraints. Latest local run: 3 tests passed. |
+| Teamwork & Collaboration | 5 | Equal assigned workstreams are listed below. They are a work allocation plan; each member should review and complete their area and record their own commits. |
+| Innovation / Extra Effort | 2 | PBKDF2 password hashing, CSRF protection, private resume storage, activity logging, and scheduled expired-job cleanup. |
+
+### Equal team work allocation
+
+| Team member | Assigned workstream |
 | --- | --- |
-| Problem understanding and solution design | Role-specific workflows, application lifecycle, and layered MVC structure |
-| Core Java | Inheritance/polymorphism for account roles; interfaces/generics in `Repository`; exceptions and validation |
-| Database integration (JDBC) | `Database` and focused DAO classes use JDBC prepared statements and transactions at the persistence boundary |
-| Servlets and web integration | Jakarta Servlet 6 filters and controllers, JSP views, multipart resume upload, session handling, responsive UI |
-| Multithreading/concurrency extension | Managed single-thread activity worker and scheduled expiry worker with orderly shutdown |
+| Ashish Chaudhary | Database design and JDBC: schema, DAO/data integrity review, and database tests. |
+| Shreya Kumari | User interface and responsive design: JSP/CSS screens, accessibility/readability, and browser-size review. |
+| Aryan Tyagi | Application workflows and quality: servlet/service flows, validation/security review, automated checks, and setup documentation. |
+
+These assignments describe planned responsibilities and should not be presented as proof of completed individual work. Update the allocation after the team has completed and reviewed its tasks.
+
+## Run the tests
+
+Install JDK 17 or newer, then run from the project folder:
+
+```powershell
+.\mvnw.cmd test
+```
+
+The tests use a temporary SQLite database and do not modify the portal's demo database.
 
 ## Build a submission WAR
 
 ```powershell
-.\mvnw.cmd -DskipTests clean package
+.\mvnw.cmd clean package
 ```
 
 The WAR is generated at `target/talentbridge.war`. To deploy it to a separate Tomcat 10.1 server, use that server's `webapps` folder. The `prototype/` folder is not the portal runtime.
+

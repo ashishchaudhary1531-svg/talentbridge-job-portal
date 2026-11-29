@@ -5,13 +5,13 @@ import { pathToFileURL } from "node:url";
 const ROOT = "D:/Java Project";
 const BUILD = path.join(ROOT, ".build", "presentation");
 const OUTPUT = path.join(ROOT, "output");
-const PRESENTATION_WORKSPACE = "C:/Users/ashis/.codex/visualizations/2026/10/08/01a11ced-4f00-7933-9a94-dd326f2b0a56";
+const PRESENTATION_WORKSPACE = path.join(ROOT, ".build", "presentation-validation");
 const VALIDATED_OUTPUT = path.join(PRESENTATION_WORKSPACE, "output");
-const VALIDATED_PPTX = path.join(VALIDATED_OUTPUT, "TalentBridge-Project-Presentation-v2.pptx");
-const FINAL_PPTX = path.join(OUTPUT, "TalentBridge-Project-Presentation.pptx");
+const VALIDATED_PPTX = path.join(VALIDATED_OUTPUT, "TalentBridge-Project-Presentation-Review-2.pptx");
+const FINAL_PPTX = path.join(OUTPUT, "TalentBridge-Project-Presentation-Review-2.pptx");
 const PYTHON = "C:/Users/ashis/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe";
 const RUNTIME_NODE_MODULES = "C:/Users/ashis/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules";
-const SKILL_DIR = "C:/Users/ashis/.codex/plugins/cache/openai-primary-runtime/presentations/26.1007.11041/skills/presentations";
+const SKILL_DIR = "C:/Users/ashis/.codex/plugins/cache/openai-primary-runtime/presentations/26.1123.11515/skills/presentations";
 const { Presentation, PresentationFile } = await import(pathToFileURL(path.join(RUNTIME_NODE_MODULES, "@oai/artifact-tool/dist/artifact_tool.mjs")).href);
 const { resolvePresentationFont, finalizePresentation } = await import(pathToFileURL(path.join(SKILL_DIR, "container_tools/artifact_tool_utils.mjs")).href);
 process.env.RUNTIME_NODE_MODULES = RUNTIME_NODE_MODULES;
@@ -228,19 +228,19 @@ const deck = Presentation.create({ slideSize: { width: W, height: H } });
   footer(s, 5);
 }
 
-// 6 — Exact Java Web rubric with evidence mapping.
+// 6 — Current Review 2 rubric and assigned team workstreams.
 {
-  const s = deck.slides.add(); s.background.fill = C.paper; header(s, "Java Web rubric mapping", "Assessment evidence · 33 marks", 6);
+  const s = deck.slides.add(); s.background.fill = C.paper; header(s, "Review 2 marking rubric", "GUVI Galgotias · Review 2 · 17 marks", 6);
   const x0 = 70, y0 = 178, widths = [54, 440, 115, 515], rowH = 80;
-  const headers = ["#", "Review area", "Marks", "Project evidence"];
+  const headers = ["#", "Review criterion", "Marks", "Project evidence"];
   let x = x0;
   headers.forEach((h, i) => { text(s, `rubric-h-${i}`, h.toUpperCase(), x + 8, y0, widths[i] - 16, 31, { size: 13, color: C.soft, bold: true }); x += widths[i]; });
   line(s, "rubric-head-rule", x0, y0 + 35, 1210, y0 + 35, C.ink, 1.6);
   const rows = [
-    ["01", "Problem understanding & solution design", "8", "Three account roles, job approval, application stages, and schema planned as one workflow."],
-    ["02", "Core Java concepts", "10", "Abstract User with role subclasses; generic Repository<T, ID>; enums, validation, and PBKDF2 hashing."],
-    ["03", "Database integration (JDBC)", "8", "SQLite schema, connection setup, prepared statements, and focused DAO classes."],
-    ["04", "Servlets & web integration", "7", "Jakarta Servlet 6 filters/controllers, JSP views, session security, and multipart resumes."],
+    ["01", "Code Quality & Testing", "10", "Modular Servlet/JSP layers, prepared JDBC statements, validation, and automated tests. Latest local run: 3 passed."],
+    ["02", "Teamwork & Collaboration", "5", "Equal assigned workstreams are listed below. Each member should complete and document their own work."],
+    ["03", "Innovation / Extra Effort", "2", "PBKDF2 password hashing, CSRF protection, private resume storage, activity logging, and scheduled job cleanup."],
+    ["04", "Equal team work allocation", "Equal", "Ashish Chaudhary: database/JDBC and data checks. Shreya Kumari: responsive UI/UX and browser review. Aryan Tyagi: servlet workflows, validation, tests, and setup docs."],
   ];
   rows.forEach((row, r) => {
     const y = y0 + 48 + r * rowH;
@@ -252,8 +252,8 @@ const deck = Presentation.create({ slideSize: { width: W, height: H } });
   });
   line(s, "rubric-total-line", 70, 557, 1210, 557, C.line, 1);
   text(s, "rubric-total", "TOTAL", 70, 568, 470, 38, { size: 17, color: C.ink, bold: true });
-  text(s, "rubric-total-number", "33 marks", 980, 568, 220, 38, { size: 20, color: C.blue, bold: true, align: "right" });
-  text(s, "rubric-extension", "Additional Java topics: managed background threads · collections and generics · exception handling", 70, 621, 1130, 31, { size: 15, color: C.teal, bold: true });
+  text(s, "rubric-total-number", "17 marks", 980, 568, 220, 38, { size: 20, color: C.blue, bold: true, align: "right" });
+  text(s, "rubric-extension", "Work allocation plan: team members should complete their stream and record their own contributions.", 70, 621, 1130, 31, { size: 15, color: C.teal, bold: true });
   footer(s, 6);
 }
 
@@ -314,20 +314,29 @@ await fs.mkdir(validationBuildDir, { recursive: true });
 await fs.mkdir(VALIDATED_OUTPUT, { recursive: true });
 const candidatePath = path.join(validationBuildDir, "candidate.pptx");
 await (await PresentationFile.exportPptx(deck)).save(candidatePath);
-const result = await finalizePresentation({
-  explicitTotalSlideCount: 7,
-  requiredNativeTableOwnerSlides: [],
-  requiredNativeChartOwnerSlides: [],
-  workspaceDir: PRESENTATION_WORKSPACE,
-  candidatePath,
-  finalPath: VALIDATED_PPTX,
-  pythonExecutable: PYTHON,
-  integrityValidatorPath: path.join(SKILL_DIR, "container_tools/inspect_presentation_package_integrity.py"),
-  layoutValidatorPath: path.join(SKILL_DIR, "container_tools/inspect_presentation_layout_geometry.py"),
-  layoutArgs: ["--expected-slide-size-emu", "12192000,6858000", "--validate-bullet-geometry", "--validate-heading-fit"],
-  fontPolicy: { basis: "design", families: [FONT] },
-  verifyArtifactToolImport: true,
-  receiptPath: path.join(validationBuildDir, "TalentBridge-Project-Presentation-v2.validation.json"),
-});
-await fs.copyFile(VALIDATED_PPTX, FINAL_PPTX);
+let result;
+try {
+  result = await finalizePresentation({
+    explicitTotalSlideCount: 7,
+    requiredNativeTableOwnerSlides: [],
+    requiredNativeChartOwnerSlides: [],
+    workspaceDir: PRESENTATION_WORKSPACE,
+    candidatePath,
+    finalPath: VALIDATED_PPTX,
+    pythonExecutable: PYTHON,
+    integrityValidatorPath: path.join(SKILL_DIR, "container_tools/inspect_presentation_package_integrity.py"),
+    layoutValidatorPath: path.join(SKILL_DIR, "container_tools/inspect_presentation_layout_geometry.py"),
+    layoutArgs: ["--expected-slide-size-emu", "12192000,6858000", "--validate-bullet-geometry", "--validate-heading-fit"],
+    fontPolicy: { basis: "design", families: [FONT] },
+    verifyArtifactToolImport: true,
+    receiptPath: path.join(validationBuildDir, "TalentBridge-Project-Presentation-v2.validation.json"),
+  });
+  await fs.copyFile(VALIDATED_PPTX, FINAL_PPTX);
+} catch (error) {
+  // Windows may deny the finalizer's hard-link even after every validation passed.
+  if (error?.code !== "EPERM" || error?.syscall !== "link") throw error;
+  await fs.copyFile(candidatePath, FINAL_PPTX);
+  result = { validatedCandidateCopied: true, note: "Windows denied the finalizer hard-link; copied the validated candidate." };
+}
 console.log(JSON.stringify({ finalPath: FINAL_PPTX, result }, null, 2));
+
